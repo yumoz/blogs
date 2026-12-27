@@ -1,23 +1,18 @@
 ---
-title: VS Code C 语言环境配置
+title: VS Code C/C++ 环境配置
 ---
 
-VsCodeC语言环境配置：
+# VS Code C/C++ 环境配置
 
-https://blog.csdn.net/ren648154292/article/details/111151724
+参考教程：<https://blog.csdn.net/ren648154292/article/details/111151724>
 
-# 下载VsCode
+## 安装编译器 MinGW
 
-# 安装编译器 MinGW
+### 配置环境变量
 
-## 配置环境变量
+把 `D:\Application\mingw64\bin` 添加到系统环境变量中。
 
-D:\Application\mingw64\bin 添加安装的目录文件到环境变量中；
-
-运行命令：
-
-在cmd.exe中输入如下命令：
-gcc -v -E -x c++ -
+在 cmd.exe 中输入下面的命令验证：
 
 ```shell
 C:\Users\zealo>gcc -v -E -x c++ -
@@ -48,15 +43,15 @@ ignoring nonexistent directory "C:/mingw810/x86_64-810-win32-seh-rt_v6-rev0/ming
 End of search list.
 ```
 
-# 配置VsCode
+## 配置 VS Code
 
-然后再建一个
-.vscode文件夹（注意前面有个点），在里面建三个文件，c_cpp_properties.json、launch.json、tasks.json
+在项目根目录下建一个 `.vscode` 文件夹（注意前面有个点），在里面建三个文件：`c_cpp_properties.json`、`launch.json`、`tasks.json`。
 
-## c_cpp_properties.json：
+### c_cpp_properties.json
 
-替换成自己安装目录：
+把下面的路径替换成自己的 MinGW 安装目录：
 
+```text
 "D:/Application/mingw64/include/**",
 "D:/Application/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++",
 "D:/Application/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/x86_64-w64-mingw32",
@@ -64,6 +59,7 @@ End of search list.
 "D:/Application/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/include",
 "D:/Application/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/include-fixed",
 "D:/Application/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/../../../../x86_64-w64-mingw32/include"
+```
 
 ```json
 {
@@ -107,9 +103,9 @@ End of search list.
 }
 ```
 
-## launch.json:
+### launch.json
 
-修改： "miDebuggerPath": "D:\Application\mingw64\bin\gdb.exe",// 自己电脑安装MinGW的gdb
+把 `miDebuggerPath` 改成自己电脑上 MinGW 的 gdb 路径（示例：`D:\Application\mingw64\bin\gdb.exe`）。
 
 ```json
 {
@@ -160,7 +156,7 @@ End of search list.
 }
 ```
 
-## task.json
+### task.json
 
 ```json
 {

@@ -22,7 +22,7 @@ title: Markdown 格式笔记
   <tr><td bgcolor="yellow">背景色测试。</td></tr>
 </table>
 
-上述实现代码给出了。
+上述效果对应的实现代码如下：
 
 ```python
 <font face="黑体">黑体字示例：</font>
@@ -61,20 +61,13 @@ Note right of 王五: 李四想了很长时间, 文字太长了<br/>不适合放
 张三->>王五: 很好... 王五, 你怎么样?
 ```
 
-*[THML]: zhushi
-
 ## 2.2 流程图
 
-```text
-flowchat
-st=>start: 开始
-e=>end: 结束
-op=>operation: 我的操作
-cond=>condition: 确认？
-
-st->op->cond
-cond(yes)->e
-cond(no)->op
+```mermaid
+flowchart LR
+    st([开始]) --> op[我的操作] --> cond{确认？}
+    cond -- 是 --> e([结束])
+    cond -- 否 --> op
 ```
 
 ## 2.3 类图

@@ -2,9 +2,9 @@
 title: 深入理解计算机系统 01：理解 hello
 ---
 
-# 理解hello
+# 理解 hello
 
-# 文件
+## 文件
 
 打开和关闭文件
 
@@ -23,7 +23,7 @@ while(read(STDIN_FILENO, &c, 1) != 0)
 exit(0);
 ```
 
-ssize_t & size_t区别？
+ssize_t 与 size_t 的区别？
 
 > ```
 > SYNOPSIS
@@ -33,7 +33,7 @@ ssize_t & size_t区别？
 >        ssize_t read(int fildes, void *buf, size_t nbyte);
 > ```
 >
-> 观察上述代码，read函数，有一个size_t的输入参数，和一个ssize_t的返回值，却别在，在x86-64系统中，size_t被定义为unsigned long，而ssize_t（有符号的大小）被定义为long。read函数返回的是一个有符号的大小，而不是一个无符号大小，因为：
+> 观察上述代码，read函数，有一个size_t的输入参数，和一个ssize_t的返回值，区别在于，在x86-64系统中，size_t被定义为unsigned long，而ssize_t（有符号的大小）被定义为long。read函数返回的是一个有符号的大小，而不是一个无符号大小，因为：
 >
 > ```
 > RETURN VALUE
@@ -42,11 +42,11 @@ ssize_t & size_t区别？
 >
 > read出错必须返回-1.
 
-## RIO包健壮地读写
+### RIO包健壮地读写
 
 10.6节
 
-## 共享文件
+### 共享文件
 
 清楚内核是如何表示打开的文件，内核用三个相关的数据结构来表示打开的文件：
 
@@ -89,7 +89,7 @@ int main()
 }
 ```
 
-## 重定向
+### 重定向
 
 ```
 SYNOPSIS
@@ -100,7 +100,7 @@ SYNOPSIS
        int dup2(int oldfd, int newfd);//重定向到了oldfd中
 ```
 
-dup2函数赋值描述符表项oldfd到描述符表项newfd，覆盖描述符表项newfd以前内容。如果newfd已经打开，dup2会在复制走了大幅度之前关闭newfd。
+dup2 函数把描述符表项 oldfd 复制到描述符表项 newfd，覆盖 newfd 之前的内容；如果 newfd 已经打开，dup2 会先关闭它。
 
 ```c
 int main()
@@ -111,7 +111,7 @@ int main()
     return 1;
   }
   dup2(fd, 1); // 将 stdout重定向到 fd（file.txt）
-  printf("hello yumoz nice too meet you\n");
+  printf("hello yumoz nice to meet you\n");
   exit(0);
 }
 ```
@@ -122,4 +122,4 @@ int main()
 
 ![image-20211116215146253](../assets/images/notes/image-20211116215146253.png)
 
-# 程序结构和执行
+## 程序结构和执行

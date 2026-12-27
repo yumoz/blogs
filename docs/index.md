@@ -24,7 +24,7 @@ title: 首页
 
     Linux 系统编程、C 语言环境配置、大小端、Markdown 与 Mermaid 速查等日常笔记。
 
-    [:octicons-arrow-right-24: 浏览全部笔记](notes/navigation.md)
+    [:octicons-arrow-right-24: 浏览全部笔记](notes/index.md)
 
 -   :material-wrench-outline:{ .lg .middle } __CMake__
 
@@ -32,12 +32,12 @@ title: 首页
 
     CMake 宏、变量、库依赖与调试配置的实战记录。
 
-    [:octicons-arrow-right-24: CMake 宏与库依赖](cmake/macros.md)
+    [:octicons-arrow-right-24: CMake 宏与库依赖](cmake/01-macros.md)
 
 </div>
 
 ## 最近整理
 
-- [L03 信号与线程](notes/l03-signals-and-threads.md)：进程组、会话、守护进程与 Linux 轻量级进程
-- [Linux 软件发布到桌面](notes/linux-desktop-launcher.md)：用 `.desktop` 文件给脚本做一个桌面图标
-- [深入理解计算机系统 01：理解 hello](notes/csapp-01-hello.md)：文件描述符、共享文件与重定向
+- [L03 信号与线程](notes/01-signal-thread.md)：进程组、会话、守护进程与 Linux 轻量级进程
+- [Linux 软件发布到桌面](notes/02-linux-desktop.md)：用 `.desktop` 文件给脚本做一个桌面图标
+- [深入理解计算机系统 01：理解 hello](notes/07-csapp-hello.md)：文件描述符、共享文件与重定向
