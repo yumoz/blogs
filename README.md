@@ -34,10 +34,12 @@ mkdocs build --strict            # 严格模式构建到 site/
 
 ## 写文章
 
-1. 在 `docs/notes/`（或 `docs/cmake/` 等）下新建英文 slug 的 `.md` 文件，开头写 `title:`；
+1. 复制空白模板：`cp docs/notes/_template.md docs/notes/<英文slug>.md`（或 `docs/cmake/` 等目录），把 front matter 的 `title:` 和 H1 改成真正的标题；
 2. 图片放到 `docs/assets/images/notes/`，正文用相对路径引用 `../assets/images/notes/xxx.png`；
 3. 在 `mkdocs.yml` 的 `nav` 中登记，否则文章不会出现在导航里；
 4. 需要旧地址跳转时，在 `mkdocs.yml` 的 `plugins.redirects.redirect_maps` 里加一条映射。
+
+模板 `docs/notes/_template.md` 已通过 `exclude_docs` 排除，不会被构建成页面。
 
 ## 部署
 

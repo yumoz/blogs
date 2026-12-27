@@ -7,6 +7,10 @@ repo_name: yumoz/blogs
 edit_uri: edit/main/docs/
 copyright: Copyright &copy; 2024 - 2026 yumoz
 
+# 笔记模板不参与构建（新建笔记时复制它即可）
+exclude_docs: |
+  notes/_template.md
+
 theme:
   name: material
   language: zh
