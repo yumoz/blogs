@@ -1,0 +1,1589 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="yumoz 的个人技术博客：软件开发笔记、CMake 实践与工具配置记录">
+      
+      
+        <meta name="author" content="yumoz">
+      
+      
+        <link rel="canonical" href="https://yumoz.github.io/blogs/cmake/macros/">
+      
+      
+        <link rel="prev" href="../../notes/navigation/">
+      
+      
+        <link rel="next" href="../variables/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>CMake 宏与库依赖 - yumoz博客系统</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#宏" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="yumoz博客系统" class="md-header__button md-logo" aria-label="yumoz博客系统" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            yumoz博客系统
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CMake 宏与库依赖
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/yumoz/blogs" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yumoz/blogs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="yumoz博客系统" class="md-nav__button md-logo" aria-label="yumoz博客系统" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    yumoz博客系统
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/yumoz/blogs" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    yumoz/blogs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/deploy-to-github-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    软件开发笔记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    软件开发笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/l03-signals-and-threads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03 信号与线程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/linux-desktop-launcher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux 软件发布到桌面
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/vs-devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS 开发工具使用笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/vscode-c-env/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code C 语言环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/vscode-env/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code 环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/markdown-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Markdown 格式笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/endianness-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大小端测试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/csapp-01-hello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    深入理解计算机系统 01：理解 hello
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导航搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMake
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CMake
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    宏与库依赖
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    宏与库依赖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#常见变量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见变量
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    变量与调试配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#常见变量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见变量
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/yumoz/blogs/edit/main/docs/cmake/macros.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/yumoz/blogs/raw/main/docs/cmake/macros.md" title="查看本页的源代码" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="宏">宏<a class="headerlink" href="#宏" title="Permanent link">&para;</a></h1>
+<h2 id="常见变量">常见变量<a class="headerlink" href="#常见变量" title="Permanent link">&para;</a></h2>
+<p>在 CMake 中，有许多常见的变量可用于配置和管理构建过程。以下是一些常见的变量，包括当前源码路径：</p>
+<ol>
+<li><code>CMAKE_SOURCE_DIR</code>：当前 CMakeLists.txt 所在的源码目录的根路径。</li>
+<li><code>CMAKE_BINARY_DIR</code>：构建目录的根路径，即构建生成的可执行文件、库和其他构建输出的存放位置。</li>
+<li><code>CMAKE_CURRENT_SOURCE_DIR</code>：当前处理的 CMakeLists.txt 所在的源码目录的路径。</li>
+<li><code>CMAKE_CURRENT_BINARY_DIR</code>：当前处理的 CMakeLists.txt 所在的构建目录的路径。</li>
+<li><code>CMAKE_CURRENT_LIST_DIR</code>：当前处理的 CMakeLists.txt 所在的路径（源码目录或构建目录）。</li>
+<li><code>CMAKE_CURRENT_LIST_LINE</code>：当前正在处理的 CMakeLists.txt 的行号。</li>
+<li><code>CMAKE_MODULE_PATH</code>：一个用于指定额外的 CMake 模块（.cmake 文件）的搜索路径的列表。</li>
+<li><code>CMAKE_INCLUDE_CURRENT_DIR</code>：如果设置为 <code>ON</code>，则在构建过程中自动将当前处理的 CMakeLists.txt 所在的目录添加到包含路径中。</li>
+<li><code>CMAKE_LIBRARY_OUTPUT_DIRECTORY</code>：库文件的输出目录。</li>
+<li><code>CMAKE_RUNTIME_OUTPUT_DIRECTORY</code>：可执行文件的输出目录。</li>
+<li>'PROJECT_SOURCE_DIR' 子项目工程对应目录；</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>变量/宏</th>
+<th>所指目录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PROJECT_SOURCE_DIR</td>
+<td>工程的根目录</td>
+</tr>
+<tr>
+<td>PROJECT_BINARY_DIR</td>
+<td>运行cmake命令的目录，通常为${PROJECT_SOURCE_DIR}/build</td>
+</tr>
+<tr>
+<td>PROJECT_NAME</td>
+<td>返回通过 project 命令定义的项目名称</td>
+</tr>
+<tr>
+<td>CMAKE_CURRENT_SOURCE_DIR</td>
+<td>当前处理的 CMakeLists.txt 所在的路径</td>
+</tr>
+<tr>
+<td>CMAKE_CURRENT_BINARY_DIR</td>
+<td>target <strong>编译</strong>目录</td>
+</tr>
+<tr>
+<td>CMAKE_CURRENT_LIST_DIR</td>
+<td>CMakeLists.txt 的完整路径</td>
+</tr>
+<tr>
+<td>EXECUTABLE_OUTPUT_PATH</td>
+<td>重新定义目标二进制可执行文件的存放位置</td>
+</tr>
+<tr>
+<td>LIBRARY_OUTPUT_PATH</td>
+<td>重新定义目标链接库文件的存放位置</td>
+</tr>
+</tbody>
+</table>
+<p>以上是一些常用的 CMake 变量，其中包含了当前源码路径相关的变量。您可以在 CMakeLists.txt 文件中使用这些变量来设置路径、配置目录结构以及管理构建过程中的输出位置。</p>
+<h1 id="动态库相关">动态库相关<a class="headerlink" href="#动态库相关" title="Permanent link">&para;</a></h1>
+<h2 id="库依赖"><strong>库依赖</strong><a class="headerlink" href="#库依赖" title="Permanent link">&para;</a></h2>
+<p>这里主要着重介绍一下<code>target_link_libraries</code>命令的几个关键字：</p>
+<ol>
+<li><strong>PRIVATE</strong></li>
+<li><strong>INTERFACE</strong></li>
+<li><strong>PUBLIC</strong></li>
+</ol>
+<p>这三个关键字的主要作用是指定的是目标文件依赖项的使用范围（scope），所以可以专门了解一下。</p>
+<p>假设某个项目中存在两个动态链接库：动态链接库<code>liball.so</code>、动态链接库<code>libsub.so</code>。</p>
+<p>对于<strong>PRIVATE</strong>关键字，使用的情形为：<code>liball.so</code><strong>使用</strong>了<code>libsub.so</code>，但是<code>liball.so</code>并<strong>不对外暴露</strong><code>libsub.so</code>的接口：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>target_link_libraries(all PRIVATE sub)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>target_include_directories(all PRIVATE sub)
+</code></pre></div>
+<p>对于<strong>INTERFACE</strong>关键字，使用的情形为：<code>liball.so</code><strong>没有使用</strong><code>libsub.so</code>，但是<code>liball.so</code><strong>对外暴露</strong><code>libsub.so</code>的接口，也就是<code>liball.so</code>的头文件包含了<code>libsub.so</code>的头文件，在其它目标使用<code>liball.so</code>的功能的时候，可能必须要使用<code>libsub.so</code>的功能：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>target_link_libraries(all INTERFACE sub)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>target_include_directories(all INTERFACE sub)
+</code></pre></div>
+<p>对于<strong>PUBLIC</strong>关键字（<strong>PUBLIC=PRIVATE+INTERFACE</strong>），使用的情形为：<code>liball.so</code><strong>使用</strong>了<code>libsub.so</code>，并且<code>liball.so</code><strong>对外暴露</strong>了<code>libsub.so</code>的接口：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>target_link_libraries(all PUBLIC sub)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>target_include_directories(all PUBLIC sub)
+</code></pre></div>
+<h2 id="依赖">依赖<a class="headerlink" href="#依赖" title="Permanent link">&para;</a></h2>
+<p>添加依赖关系，项目依赖关系；</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># 添加依赖，依赖内容为CMake生成的目标
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>add_dependencies(test myMath)
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>add_dependencies(CmakeDemo hello world)
+</code></pre></div>
+<h2 id="单个头文件和单个库文件">单个头文件和单个库文件<a class="headerlink" href="#单个头文件和单个库文件" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c"># FindLogger</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c"># --------</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c">#</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c"># Find the Logger libraries</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c">#</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c"># Result Variables</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c"># ^^^^^^^^^^^^^^^^</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c">#</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c"># The following variables will be defined:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c">#</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c"># ``Logger_FOUND`` True if Logger found on the local system</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="c">#</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c"># ``Logger_INCLUDE_DIRS`` Location of Logger header files</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="c">#</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="c"># ``Logger_LIBRARY_DIRS`` Location of Logger libraries</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="c">#</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c"># ``Logger_LIBRARIES`` List of the Logger libraries found</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="c">#</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="nb">include</span><span class="p">(</span><span class="o">${</span><span class="nv">CMAKE_ROOT</span><span class="o">}</span><span class="s">/Modules/FindPackageHandleStandardArgs.cmake</span><span class="p">)</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nb">include</span><span class="p">(</span><span class="o">${</span><span class="nv">CMAKE_ROOT</span><span class="o">}</span><span class="s">/Modules/SelectLibraryConfigurations.cmake</span><span class="p">)</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="nb">include</span><span class="p">(</span><span class="o">${</span><span class="nv">CMAKE_ROOT</span><span class="o">}</span><span class="s">/Modules/CMakeFindDependencyMacro.cmake</span><span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="c">#include(FindPackageHandleStandardArgs)</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">PkgConfig</span><span class="p">)</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="nb">set</span><span class="p">(</span><span class="s">Baumer_FOUND</span><span class="w"> </span><span class="s">TRUR</span><span class="p">)</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="nb">set</span><span class="p">(</span><span class="s">Logger_VERSION</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">)</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="nb">if</span><span class="w"> </span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{USR_LOCAL}</span><span class="p">)</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">    </span><span class="nb">set</span><span class="p">(</span><span class="s">USR_LOCAL</span><span class="w"> </span><span class="s2">"$ENV{USR_LOCAL}"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="nb">else</span><span class="p">()</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">    </span><span class="nb">set</span><span class="p">(</span><span class="s">USR_LOCAL</span><span class="w"> </span><span class="s">/usr/local</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="nb">endif</span><span class="p">()</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="nb">set</span><span class="p">(</span><span class="s">Logger_INCLUDE_DIRS</span><span class="w"> </span><span class="o">${</span><span class="nv">USR_LOCAL</span><span class="o">}</span><span class="s">/include/logger.h</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="nb">set</span><span class="p">(</span><span class="s">Logger_LIBRARY_DIRS</span><span class="w"> </span><span class="o">${</span><span class="nv">USR_LOCAL</span><span class="o">}</span><span class="s">/lib</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="nb">set</span><span class="p">(</span><span class="s">Logger_LIBRARIES</span><span class="w"> </span><span class="o">${</span><span class="nv">USR_LOCAL</span><span class="o">}</span><span class="s">/lib/logger.so</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="nb">find_package_handle_standard_args</span><span class="p">(</span><span class="s">Logger</span><span class="w"> </span><span class="s">REQUIRED_VARS</span><span class="w"> </span><span class="s">Logger_LIBRARIES</span><span class="w"> </span><span class="s">Logger_LIBRARY_DIRS</span><span class="w"> </span><span class="s">Logger_INCLUDE_DIRS</span><span class="p">)</span>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="nb">mark_as_advanced</span><span class="p">(</span><span class="s">Logger_INCLUDE_DIR</span><span class="w"> </span><span class="s">Logger_LIBRARY</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="以多个头文件和多个库文件为例">以多个头文件和多个库文件为例<a class="headerlink" href="#以多个头文件和多个库文件为例" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c"># FindBaumer</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c"># --------</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c">#</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c"># Find the Baumer libraries</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c">#</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c"># Result Variables</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c"># ^^^^^^^^^^^^^^^^</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c">#</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c"># The following variables will be defined:</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c">#</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="c"># ``Baumer_FOUND`` True if Baumer found on the local system</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="c">#</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="c"># ``Baumer_INCLUDE_DIRS`` Location of Baumer header files</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="c">#</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="c"># ``Baumer_LIBRARY_DIRS`` Location of Baumer libraries</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="c">#</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="c"># ``Baumer_LIBRARIES`` List of the Baumer libraries found</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="c">#</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="nb">include</span><span class="p">(</span><span class="o">${</span><span class="nv">CMAKE_ROOT</span><span class="o">}</span><span class="s">/Modules/FindPackageHandleStandardArgs.cmake</span><span class="p">)</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="nb">include</span><span class="p">(</span><span class="o">${</span><span class="nv">CMAKE_ROOT</span><span class="o">}</span><span class="s">/Modules/SelectLibraryConfigurations.cmake</span><span class="p">)</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="nb">include</span><span class="p">(</span><span class="o">${</span><span class="nv">CMAKE_ROOT</span><span class="o">}</span><span class="s">/Modules/CMakeFindDependencyMacro.cmake</span><span class="p">)</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">PkgConfig</span><span class="p">)</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="nb">set</span><span class="p">(</span><span class="s">Baumer_FOUND</span><span class="w"> </span><span class="s">TRUR</span><span class="p">)</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="nb">set</span><span class="p">(</span><span class="s">Baumer_VERSION</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">)</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="nb">if</span><span class="w"> </span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{VCPKG_ROOT}</span><span class="w"> </span><span class="s">AND</span><span class="w"> </span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{VCPKG_DEFAULT_TRIPLET}</span><span class="p">)</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">    </span><span class="nb">set</span><span class="p">(</span><span class="s">Baumer_ROOT_DIR</span><span class="w"> </span><span class="s2">"$ENV{VCPKG_ROOT}/installed/$ENV{VCPKG_DEFAULT_TRIPLET}"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="nb">endif</span><span class="p">()</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="nb">if</span><span class="w"> </span><span class="p">(</span><span class="s">DEFINED</span><span class="w"> </span><span class="s">ENV{CMAKE_PREFIX_PATH}</span><span class="p">)</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="w">  </span><span class="nb">set</span><span class="p">(</span><span class="s">Baumer_ROOT_DIR</span><span class="w"> </span><span class="o">$ENV{</span><span class="nv">CMAKE_PREFIX_PATH</span><span class="o">}</span><span class="p">)</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="nb">endif</span><span class="p">()</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="c"># ---------------- find header files ----------------</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a><span class="c"># define macro func to find headers</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="nb">macro</span><span class="p">(</span><span class="s">Baumer_FIND_INCLUDE</span><span class="w"> </span><span class="s">varname</span><span class="w"> </span><span class="s">foldername</span><span class="w"> </span><span class="s">headername</span><span class="p">)</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a><span class="w">  </span><span class="nb">if</span><span class="p">(</span><span class="s">NOT</span><span class="w"> </span><span class="s">Baumer_</span><span class="o">${</span><span class="nv">varname</span><span class="o">}</span><span class="s">_INCLUDE_DIR</span><span class="p">)</span>
+<a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a><span class="w">    </span><span class="nb">find_path</span><span class="p">(</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a><span class="w">      </span><span class="s">Baumer_</span><span class="o">${</span><span class="nv">varname</span><span class="o">}</span><span class="s">_INCLUDE_DIR</span>
+<a id="__codelineno-5-42" name="__codelineno-5-42" href="#__codelineno-5-42"></a><span class="w">      </span><span class="s">NAMES</span><span class="w"> </span><span class="o">${</span><span class="nv">foldername</span><span class="o">}</span><span class="s">/</span><span class="o">${</span><span class="nv">headername</span><span class="o">}</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43" href="#__codelineno-5-43"></a><span class="w">      </span><span class="s">PATHS</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_ROOT_DIR</span><span class="o">}</span><span class="s">/include</span><span class="w"> </span><span class="s">/usr/local/include</span><span class="p">)</span>
+<a id="__codelineno-5-44" name="__codelineno-5-44" href="#__codelineno-5-44"></a><span class="w">    </span><span class="nb">list</span><span class="p">(</span><span class="s">APPEND</span><span class="w"> </span><span class="s">Baumer_INCLUDE_DIRS</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_${varname</span><span class="o">}</span><span class="s">_INCLUDE_DIR}</span><span class="p">)</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45" href="#__codelineno-5-45"></a><span class="w">  </span><span class="nb">endif</span><span class="p">()</span>
+<a id="__codelineno-5-46" name="__codelineno-5-46" href="#__codelineno-5-46"></a><span class="nb">endmacro</span><span class="p">(</span><span class="s">Baumer_FIND_INCLUDE</span><span class="p">)</span>
+<a id="__codelineno-5-47" name="__codelineno-5-47" href="#__codelineno-5-47"></a>
+<a id="__codelineno-5-48" name="__codelineno-5-48" href="#__codelineno-5-48"></a><span class="c"># call macro func to find headers</span>
+<a id="__codelineno-5-49" name="__codelineno-5-49" href="#__codelineno-5-49"></a><span class="nb">Baumer_FIND_INCLUDE</span><span class="p">(</span><span class="s">bgapi2_ext</span><span class="w">            </span><span class="s">bgapi2_ext</span><span class="w">      </span><span class="s">bgapi2_ext.h</span><span class="p">)</span>
+<a id="__codelineno-5-50" name="__codelineno-5-50" href="#__codelineno-5-50"></a><span class="nb">Baumer_FIND_INCLUDE</span><span class="p">(</span><span class="s">bgapi2_ext_addons</span><span class="w">     </span><span class="s">bgapi2_ext</span><span class="w">      </span><span class="s">bgapi2_ext_addons.h</span><span class="p">)</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51" href="#__codelineno-5-51"></a><span class="nb">Baumer_FIND_INCLUDE</span><span class="p">(</span><span class="s">bgapi2_ext_sc</span><span class="w">         </span><span class="s">bgapi2_ext_sc</span><span class="w">   </span><span class="s">bgapi2_ext_sc.h</span><span class="p">)</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52" href="#__codelineno-5-52"></a><span class="nb">Baumer_FIND_INCLUDE</span><span class="p">(</span><span class="s">bgapi2_def</span><span class="w">            </span><span class="s">bgapi2_genicam</span><span class="w">  </span><span class="s">bgapi2_def.h</span><span class="p">)</span>
+<a id="__codelineno-5-53" name="__codelineno-5-53" href="#__codelineno-5-53"></a><span class="nb">Baumer_FIND_INCLUDE</span><span class="p">(</span><span class="s">bgapi2_featurenames</span><span class="w">   </span><span class="s">bgapi2_genicam</span><span class="w">  </span><span class="s">bgapi2_featurenames.h</span><span class="p">)</span>
+<a id="__codelineno-5-54" name="__codelineno-5-54" href="#__codelineno-5-54"></a><span class="nb">Baumer_FIND_INCLUDE</span><span class="p">(</span><span class="s">bgapi2_genicam</span><span class="w">        </span><span class="s">bgapi2_genicam</span><span class="w">  </span><span class="s">bgapi2_genicam.hpp</span><span class="p">)</span>
+<a id="__codelineno-5-55" name="__codelineno-5-55" href="#__codelineno-5-55"></a>
+<a id="__codelineno-5-56" name="__codelineno-5-56" href="#__codelineno-5-56"></a><span class="nb">if</span><span class="w"> </span><span class="p">(</span><span class="s">UNIX</span><span class="p">)</span>
+<a id="__codelineno-5-57" name="__codelineno-5-57" href="#__codelineno-5-57"></a><span class="w">  </span><span class="nb">Baumer_FIND_INCLUDE</span><span class="p">(</span><span class="s">bgapi2_genicam</span><span class="w">      </span><span class="s">bgapi2_genicam</span><span class="w">  </span><span class="s">bgapi2_genicam.h</span><span class="p">)</span>
+<a id="__codelineno-5-58" name="__codelineno-5-58" href="#__codelineno-5-58"></a><span class="w">  </span><span class="nb">Baumer_FIND_INCLUDE</span><span class="p">(</span><span class="s">bgapi2_types</span><span class="w">        </span><span class="s">bgapi2_genicam</span><span class="w">  </span><span class="s">bgapi2_types.h</span><span class="p">)</span>
+<a id="__codelineno-5-59" name="__codelineno-5-59" href="#__codelineno-5-59"></a><span class="nb">endif</span><span class="p">()</span>
+<a id="__codelineno-5-60" name="__codelineno-5-60" href="#__codelineno-5-60"></a>
+<a id="__codelineno-5-61" name="__codelineno-5-61" href="#__codelineno-5-61"></a><span class="nb">set</span><span class="p">(</span><span class="s">Baumer_INCLUDE_DIRS</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_INCLUDE_DIRS</span><span class="o">}</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-5-62" name="__codelineno-5-62" href="#__codelineno-5-62"></a><span class="nb">message</span><span class="p">(</span><span class="s2">"Baumer_INCLUDE_DIRS: "</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_INCLUDE_DIRS</span><span class="o">}</span><span class="p">)</span>
+<a id="__codelineno-5-63" name="__codelineno-5-63" href="#__codelineno-5-63"></a>
+<a id="__codelineno-5-64" name="__codelineno-5-64" href="#__codelineno-5-64"></a><span class="c"># ---------------- find library files----------------</span>
+<a id="__codelineno-5-65" name="__codelineno-5-65" href="#__codelineno-5-65"></a><span class="c"># define macro func to find libs</span>
+<a id="__codelineno-5-66" name="__codelineno-5-66" href="#__codelineno-5-66"></a><span class="nb">macro</span><span class="p">(</span><span class="s">Baumer_FIND_LIBRARY</span><span class="w"> </span><span class="s">libname</span><span class="p">)</span>
+<a id="__codelineno-5-67" name="__codelineno-5-67" href="#__codelineno-5-67"></a><span class="w">  </span><span class="nb">if</span><span class="p">(</span><span class="s">NOT</span><span class="w"> </span><span class="s">Baumer_</span><span class="o">${</span><span class="nv">varname</span><span class="o">}</span><span class="s">_LIBRARY</span><span class="p">)</span>
+<a id="__codelineno-5-68" name="__codelineno-5-68" href="#__codelineno-5-68"></a><span class="w">     </span><span class="nb">find_library</span><span class="p">(</span>
+<a id="__codelineno-5-69" name="__codelineno-5-69" href="#__codelineno-5-69"></a><span class="w">       </span><span class="s">Baumer_</span><span class="o">${</span><span class="nv">libname</span><span class="o">}</span><span class="s">_LIBRARY</span>
+<a id="__codelineno-5-70" name="__codelineno-5-70" href="#__codelineno-5-70"></a><span class="w">       </span><span class="s">NAMES</span><span class="w"> </span><span class="o">${</span><span class="nv">libname</span><span class="o">}</span>
+<a id="__codelineno-5-71" name="__codelineno-5-71" href="#__codelineno-5-71"></a><span class="w">       </span><span class="s">PATHS</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_ROOT_DIR</span><span class="o">}</span><span class="s">/lib</span><span class="w"> </span><span class="s">/usr/local/lib</span><span class="p">)</span>
+<a id="__codelineno-5-72" name="__codelineno-5-72" href="#__codelineno-5-72"></a><span class="w">     </span><span class="nb">get_filename_component</span><span class="p">(</span><span class="s">Baumer_</span><span class="o">${</span><span class="nv">libname</span><span class="o">}</span><span class="s">_LIBRARY_DIR</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_${libname</span><span class="o">}</span><span class="s">_LIBRARY}</span><span class="w"> </span><span class="s">DIRECTORY</span><span class="p">)</span>
+<a id="__codelineno-5-73" name="__codelineno-5-73" href="#__codelineno-5-73"></a><span class="w">     </span><span class="nb">list</span><span class="p">(</span><span class="s">APPEND</span><span class="w"> </span><span class="s">Baumer_LIBRARY_DIRS</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_${libname</span><span class="o">}</span><span class="s">_LIBRARY_DIR}</span><span class="p">)</span>
+<a id="__codelineno-5-74" name="__codelineno-5-74" href="#__codelineno-5-74"></a><span class="w">     </span><span class="nb">list</span><span class="p">(</span><span class="s">APPEND</span><span class="w"> </span><span class="s">Baumer_LIBRARIES</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_${libname</span><span class="o">}</span><span class="s">_LIBRARY}</span><span class="p">)</span>
+<a id="__codelineno-5-75" name="__codelineno-5-75" href="#__codelineno-5-75"></a><span class="w">  </span><span class="nb">endif</span><span class="p">()</span>
+<a id="__codelineno-5-76" name="__codelineno-5-76" href="#__codelineno-5-76"></a><span class="nb">endmacro</span><span class="p">(</span><span class="s">Baumer_FIND_LIBRARY</span><span class="p">)</span>
+<a id="__codelineno-5-77" name="__codelineno-5-77" href="#__codelineno-5-77"></a>
+<a id="__codelineno-5-78" name="__codelineno-5-78" href="#__codelineno-5-78"></a><span class="c"># call macro func to find libs</span>
+<a id="__codelineno-5-79" name="__codelineno-5-79" href="#__codelineno-5-79"></a><span class="nb">if</span><span class="p">(</span><span class="s">WIN32</span><span class="p">)</span>
+<a id="__codelineno-5-80" name="__codelineno-5-80" href="#__codelineno-5-80"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">bgapi2_ext.lib</span><span class="p">)</span>
+<a id="__codelineno-5-81" name="__codelineno-5-81" href="#__codelineno-5-81"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">bgapi2_ext_sc.lib</span><span class="p">)</span>
+<a id="__codelineno-5-82" name="__codelineno-5-82" href="#__codelineno-5-82"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">bgapi2_genicam.lib</span><span class="p">)</span>
+<a id="__codelineno-5-83" name="__codelineno-5-83" href="#__codelineno-5-83"></a><span class="nb">elseif</span><span class="p">(</span><span class="s">UNIX</span><span class="p">)</span>
+<a id="__codelineno-5-84" name="__codelineno-5-84" href="#__codelineno-5-84"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libbgapi2_ext.so</span><span class="p">)</span>
+<a id="__codelineno-5-85" name="__codelineno-5-85" href="#__codelineno-5-85"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libbgapi2_ext_sc.so</span><span class="p">)</span>
+<a id="__codelineno-5-86" name="__codelineno-5-86" href="#__codelineno-5-86"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libbgapi2_genicam.so</span><span class="p">)</span>
+<a id="__codelineno-5-87" name="__codelineno-5-87" href="#__codelineno-5-87"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libbgapi2_gige.so</span><span class="p">)</span>
+<a id="__codelineno-5-88" name="__codelineno-5-88" href="#__codelineno-5-88"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libbgapi2_img.so</span><span class="p">)</span>
+<a id="__codelineno-5-89" name="__codelineno-5-89" href="#__codelineno-5-89"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libbgapi2_usb.so</span><span class="p">)</span>
+<a id="__codelineno-5-90" name="__codelineno-5-90" href="#__codelineno-5-90"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libGCBase_gcc54_v3_2.so</span><span class="p">)</span>
+<a id="__codelineno-5-91" name="__codelineno-5-91" href="#__codelineno-5-91"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libGenApi_gcc54_v3_2.so</span><span class="p">)</span>
+<a id="__codelineno-5-92" name="__codelineno-5-92" href="#__codelineno-5-92"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libLog_gcc54_v3_2.so</span><span class="p">)</span>
+<a id="__codelineno-5-93" name="__codelineno-5-93" href="#__codelineno-5-93"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">liblog4cpp_gcc54_v3_2.so</span><span class="p">)</span>
+<a id="__codelineno-5-94" name="__codelineno-5-94" href="#__codelineno-5-94"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libMathParser_gcc54_v3_2.so</span><span class="p">)</span>
+<a id="__codelineno-5-95" name="__codelineno-5-95" href="#__codelineno-5-95"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libNodeMapData_gcc54_v3_2.so</span><span class="p">)</span>
+<a id="__codelineno-5-96" name="__codelineno-5-96" href="#__codelineno-5-96"></a><span class="w">    </span><span class="nb">Baumer_FIND_LIBRARY</span><span class="p">(</span><span class="s">libXmlParser_gcc54_v3_2.so</span><span class="p">)</span>
+<a id="__codelineno-5-97" name="__codelineno-5-97" href="#__codelineno-5-97"></a><span class="nb">endif</span><span class="p">(</span><span class="s">WIN32</span><span class="p">)</span>
+<a id="__codelineno-5-98" name="__codelineno-5-98" href="#__codelineno-5-98"></a>
+<a id="__codelineno-5-99" name="__codelineno-5-99" href="#__codelineno-5-99"></a><span class="nb">message</span><span class="p">(</span><span class="s2">"Baumer_LIBRARY_DIRS: "</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_LIBRARY_DIRS</span><span class="o">}</span><span class="p">)</span>
+<a id="__codelineno-5-100" name="__codelineno-5-100" href="#__codelineno-5-100"></a><span class="nb">message</span><span class="p">(</span><span class="s2">"Baumer_LIBRARIES: "</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_LIBRARIES</span><span class="o">}</span><span class="p">)</span>
+<a id="__codelineno-5-101" name="__codelineno-5-101" href="#__codelineno-5-101"></a>
+<a id="__codelineno-5-102" name="__codelineno-5-102" href="#__codelineno-5-102"></a><span class="nb">set</span><span class="p">(</span><span class="s">Baumer_LIBRARY_DIRS</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_LIBRARY_DIRS</span><span class="o">}</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-5-103" name="__codelineno-5-103" href="#__codelineno-5-103"></a><span class="nb">set</span><span class="p">(</span><span class="s">Baumer_LIBRARIES</span><span class="w"> </span><span class="o">${</span><span class="nv">Baumer_LIBRARIES</span><span class="o">}</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-5-104" name="__codelineno-5-104" href="#__codelineno-5-104"></a>
+<a id="__codelineno-5-105" name="__codelineno-5-105" href="#__codelineno-5-105"></a><span class="nb">find_package_handle_standard_args</span><span class="p">(</span><span class="s">Baumer</span><span class="w"> </span><span class="s">REQUIRED_VARS</span><span class="w"> </span><span class="s">Baumer_LIBRARIES</span><span class="w"> </span><span class="s">Baumer_LIBRARY_DIRS</span><span class="w"> </span><span class="s">Baumer_INCLUDE_DIRS</span><span class="p">)</span>
+<a id="__codelineno-5-106" name="__codelineno-5-106" href="#__codelineno-5-106"></a><span class="nb">mark_as_advanced</span><span class="p">(</span><span class="s">Baumer_INCLUDE_DIRS</span><span class="w"> </span><span class="s">Baumer_LIBRARIES</span><span class="p">)</span>
+</code></pre></div>
+<h1 id="技巧">技巧<a class="headerlink" href="#技巧" title="Permanent link">&para;</a></h1>
+<h2 id="文件隐藏-隐藏ui_h">文件隐藏-隐藏ui_*.h<a class="headerlink" href="#文件隐藏-隐藏ui_h" title="Permanent link">&para;</a></h2>
+<p>如果你想要在CMake项目中避免在IDE中显示由<code>uic</code>生成的<code>ui_*.h</code>文件，除了使用<code>set_source_files_properties</code>命令之外，还有其他一些方法可以考虑：</p>
+<ol>
+<li><strong>忽略特定文件</strong>：
+   在某些IDE中，如Visual Studio，你可以通过在项目文件中添加一个<code>.vcxproj</code>过滤器来忽略特定文件。这通常涉及到编辑项目文件或使用IDE提供的工具来排除文件。</li>
+<li><strong>使用CMake的<code>target_sources</code>命令</strong>：
+   你可以在<code>target_sources</code>命令中仅添加你希望显示在IDE中的源文件，而排除<code>ui_*.h</code>文件。这样，虽然这些文件仍然会被编译，但它们不会出现在IDE的项目视图中。</li>
+</ol>
+<p>`cmake</p>
+<h1 id="添加可执行文件或库并排除ui_h文件">添加可执行文件或库，并排除ui_*.h文件<a class="headerlink" href="#添加可执行文件或库并排除ui_h文件" title="Permanent link">&para;</a></h1>
+<p>target_sources(MyApp PRIVATE
+main.cpp
+other_source.cpp</p>
+<h1 id="不包含-ui_h-文件">不包含 ui_*.h 文件<a class="headerlink" href="#不包含-ui_h-文件" title="Permanent link">&para;</a></h1>
+<p>)`</p>
+<ol>
+<li><strong>在IDE中手动排除文件</strong>：
+   在某些IDE中，如Qt Creator或Visual Studio，你可以在项目视图中右键点击文件，然后选择“排除”或“从项目中移除”，这样文件就不会出现在项目视图中。</li>
+<li><strong>使用<code>set_target_properties</code>命令</strong>：
+   对于特定的目标，你可以使用<code>set_target_properties</code>命令来设置<code>FOLDER</code>属性，将源文件组织到特定的逻辑文件夹中，而将<code>ui_*.h</code>文件放在一个名为“Generated Files”或其他不易察觉的文件夹中。</li>
+</ol>
+<p><code>cmake
+set_target_properties(MyApp PROPERTIES FOLDER "MyApp")
+set_target_properties(ui_mainwindow.h PROPERTIES FOLDER "Generated Files")</code></p>
+<ol>
+<li><strong>使用CMake的<code>source_group</code>命令</strong>：
+   <code>source_group</code>命令可以用来在IDE中将文件组织到逻辑分组中。你可以创建一个名为“Generated Files”的分组，并将<code>ui_*.h</code>文件添加到这个分组。</li>
+</ol>
+<p><code>cmake
+file(GLOB UI_HEADERS "${CMAKE_CURRENT_BINARY_DIR}/ui_*.h")
+source_group("Generated Files" FILES ${UI_HEADERS})</code></p>
+<p>请注意，不同的IDE可能有不同的方法来处理这些情况，上述方法可能需要根据你使用的IDE进行调整。此外，一些IDE可能不支持所有这些方法，或者可能需要特定的插件或扩展来实现类似的功能。</p>
+<h2 id="如何设置启动项">如何设置启动项<a class="headerlink" href="#如何设置启动项" title="Permanent link">&para;</a></h2>
+<p>在 CMake 中，设置启动项（也称为起始项目或默认目标）通常是通过指定一个可执行文件或自定义目标来完成的。这个启动项将是当你运行构建系统时默认构建的目标。在大多数情况下，你不需要手动设置启动项，因为当你只添加一个可执行文件时，CMake 会默认将其作为启动项。</p>
+<p>如果你有多个可执行文件或自定义目标，并且想要指定其中一个作为启动项，你可以使用 <code>set_property</code> 命令来设置默认目标。以下是一个示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c"># 假设你有一个名为 "MyApp" 的可执行文件</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">MyApp</span><span class="w"> </span><span class="s">main.cpp</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c"># 设置 "MyApp" 作为默认启动项</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">set_property</span><span class="p">(</span><span class="s">TARGET</span><span class="w"> </span><span class="s">MyApp</span><span class="w"> </span><span class="s">PROPERTY</span><span class="w"> </span><span class="s">VS_STARTUP_PROJECT</span><span class="w"> </span><span class="s">MyProject</span><span class="p">)</span>
+</code></pre></div>
+<p>在这个例子中，<code>MyApp</code> 是你希望作为启动项的可执行文件的目标名称。<code>MyProject</code> 是你的 CMake 项目名称，它通常是在 <code>project</code> 命令中指定的。</p>
+<p>如果你在使用 Visual Studio 并且有多个项目（例如，库和可执行文件），你可以在 <code>CMakeLists.txt</code> 文件中使用 <code>project</code> 命令来设置项目名称，然后在 <code>set_property</code> 命令中引用这个名称。</p>
+<p>请注意，这个设置主要适用于 Visual Studio。对于其他构建系统或IDE，如 Makefile 或 Xcode，CMake 可能不会提供直接的方式来设置启动项。在这些情况下，你通常需要在 IDE 的项目配置中手动设置启动项。</p>
+<p>如果你的项目中有多个可执行文件，并且你想要让 CMake 生成的所有可执行文件都成为启动项的候选，你可以使用 <code>add_custom_target</code> 来创建一个包含所有可执行文件的自定义目标，并将其设置为启动项：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c"># 添加多个可执行文件</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">MyApp1</span><span class="w"> </span><span class="s">main1.cpp</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">MyApp2</span><span class="w"> </span><span class="s">main2.cpp</span><span class="p">)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">MyApp3</span><span class="w"> </span><span class="s">main3.cpp</span><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c"># 创建一个自定义目标，依赖于所有可执行文件</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="nb">add_custom_target</span><span class="p">(</span><span class="s">AllApps</span><span class="w"> </span><span class="s">DEPENDS</span><span class="w"> </span><span class="s">MyApp1</span><span class="w"> </span><span class="s">MyApp2</span><span class="w"> </span><span class="s">MyApp3</span><span class="p">)</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="c"># 设置 "AllApps" 作为默认启动项</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="nb">set_property</span><span class="p">(</span><span class="s">TARGET</span><span class="w"> </span><span class="s">AllApps</span><span class="w"> </span><span class="s">PROPERTY</span><span class="w"> </span><span class="s">VS_STARTUP_PROJECT</span><span class="w"> </span><span class="s">MyProject</span><span class="p">)</span>
+</code></pre></div>
+<p>在这个例子中，<code>AllApps</code> 是一个自定义目标，它依赖于 <code>MyApp1</code>、<code>MyApp2</code> 和 <code>MyApp3</code>。这样，当你在 IDE 中构建 <code>AllApps</code> 时，它将自动构建所有这些应用程序。</p>
+<h2 id="构建模式与宏指定">构建模式与宏指定<a class="headerlink" href="#构建模式与宏指定" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a># 限制构建类型为 Debug 和 Release
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>set(CMAKE_CONFIGURATION_TYPES "Debug;Release")
+</code></pre></div>
+<p>在这个示例中，<code>set(CMAKE_CONFIGURATION_TYPES "Debug;Release")</code> 命令设置了可用的构建类型。这意味着当你使用 CMake 生成构建系统时（例如使用 <code>cmake ..</code> 命令），你将只能选择 Debug 或 Release 配置。</p>
+<p>如果你在使用支持多配置生成的 IDE（如 Visual Studio），这个设置将确保 IDE 只提供这两种配置选项。对于生成 Makefile 或其他构建系统的生成器，这个设置将影响可用的构建类型。</p>
+<p>请注意，如果你的项目中使用了任何条件判断构建类型的代码（例如使用 <code>$&lt;CONFIG&gt;</code> 语法），确保这些代码只对 Debug 和 Release 两种情况进行处理。</p>
+<p>此外，如果你的项目需要特定的 Debug 和 Release 配置，你可以使用 <code>add_definitions</code> 或 <code>target_compile_definitions</code> 命令为不同的构建类型添加编译定义：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c"># 为 Debug 构建类型添加编译定义</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">add_compile_definitions</span><span class="p">(</span><span class="s">_DEBUG</span><span class="p">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c"># 为 Release 构建类型添加编译定义</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nb">if</span><span class="p">(</span><span class="s">CMAKE_BUILD_TYPE</span><span class="w"> </span><span class="s">MATCHES</span><span class="w"> </span><span class="s">Release</span><span class="p">)</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="nb">add_compile_definitions</span><span class="p">(</span><span class="s">NDEBUG</span><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span><span class="c"># 可以在这里添加其他 Release 特定的编译定义或优化</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="nb">endif</span><span class="p">()</span>
+</code></pre></div>
+<p>在这个示例中，<code>_DEBUG</code> 是在 Debug 模式下定义的一个宏，而 <code>NDEBUG</code> 是在 Release 模式下定义的一个宏，通常用于控制调试代码的编译。通过在 <code>if(CMAKE_BUILD_TYPE MATCHES Release)</code> 条件块中添加编译定义，你可以确保它们只在相应的构建类型中生效。</p>
+<h2 id="指定导出库后缀">指定导出库后缀<a class="headerlink" href="#指定导出库后缀" title="Permanent link">&para;</a></h2>
+<p>可以把所有编译器、环境的写成一个if语句。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c"># 为 Debug 和 Release 配置的库文件设置后缀</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">VideoProcess</span><span class="w"> </span><span class="s">PROPERTIES</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="s">DEBUG_POSTFIX</span><span class="w"> </span><span class="s2">"_d"</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="s">RELEASE_POSTFIX</span><span class="w"> </span><span class="s2">""</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">)</span>
+</code></pre></div>
+<h2 id="调用脚本">调用脚本<a class="headerlink" href="#调用脚本" title="Permanent link">&para;</a></h2>
+<h3 id="win">win<a class="headerlink" href="#win" title="Permanent link">&para;</a></h3>
+<p>在 CMake 中执行 <code>.bat</code> 文件，你可以使用 <code>add_custom_command</code> 或 <code>add_custom_target</code> 命令，并在 <code>COMMAND</code> 参数中指定 <code>.bat</code> 文件的路径。CMake 会调用命令行来运行这个批处理文件。</p>
+<p>以下是一个使用 <code>add_custom_command</code> 执行 <code>.bat</code> 文件的示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c"># 定义一个自定义命令来执行 .bat 文件</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nb">add_custom_command</span><span class="p">(</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="s">TARGET</span><span class="w"> </span><span class="s">MyTarget</span><span class="w"> </span><span class="s">POST_BUILD</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="s">COMMAND</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_COMMAND</span><span class="o">}</span><span class="w"> </span><span class="s">-E</span><span class="w"> </span><span class="s">chdir</span><span class="w"> </span><span class="s">%MyTargetDir%</span><span class="w"> </span><span class="s2">"myscript.bat"</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="s">COMMENT</span><span class="w"> </span><span class="s2">"Executing myscript.bat after building MyTarget"</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">)</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="c"># 确保你的 .bat 文件位于 MyTargetDir 目录下</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="c"># 如果 .bat 文件位于其他位置，你需要提供完整的路径</span>
+</code></pre></div>
+<p>在这个例子中，<code>MyTarget</code> 是你的 CMake 目标（例如，可执行文件或库）。<code>POST_BUILD</code> 指定了自定义命令的执行时机，即在目标构建完成后。<code>COMMAND</code> 指定了要执行的命令，这里使用了 <code>cmake -E chdir</code> 命令来改变当前工作目录到目标的目录（<code>%MyTargetDir%</code> 是一个 CMake 预定义变量，它指向目标文件所在的目录），然后执行 <code>myscript.bat</code>。</p>
+<p>如果你的 <code>.bat</code> 文件位于不同的目录，你需要提供完整的路径或者使用 <code>CMAKE_COMMAND</code> 来确保正确的 <code>cmake</code> 命令行工具被调用，如下所示：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">add_custom_command</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="s">TARGET</span><span class="w"> </span><span class="s">MyTarget</span><span class="w"> </span><span class="s">POST_BUILD</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="s">COMMAND</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_COMMAND</span><span class="o">}</span><span class="w"> </span><span class="s">-E</span><span class="w"> </span><span class="s">chdir</span><span class="w"> </span><span class="s2">"C:/path/to/bat/directory"</span><span class="w"> </span><span class="s2">"myscript.bat"</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="s">COMMENT</span><span class="w"> </span><span class="s2">"Executing myscript.bat after building MyTarget"</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">)</span>
+</code></pre></div>
+<p>此外，如果你想要在构建过程中创建一个自定义目标来运行 <code>.bat</code> 文件，可以使用 <code>add_custom_target</code> 命令：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c"># 创建一个自定义目标来执行 .bat 文件</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">add_custom_target</span><span class="p">(</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="s">run_myscript</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="s">COMMAND</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_COMMAND</span><span class="o">}</span><span class="w"> </span><span class="s">-E</span><span class="w"> </span><span class="s">chdir</span><span class="w"> </span><span class="s2">"C:/path/to/bat/directory"</span><span class="w"> </span><span class="s2">"myscript.bat"</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="s">COMMENT</span><span class="w"> </span><span class="s2">"Executing myscript.bat"</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="p">)</span>
+</code></pre></div>
+<p>在这个例子中，<code>run_myscript</code> 是自定义目标的名称。你可以通过 <code>make run_myscript</code>（或者在 IDE 中选择相应的目标）来执行这个目标，它将运行 <code>myscript.bat</code> 文件。</p>
+<p>请确保你的 <code>.bat</code> 文件在执行时具有正确的权限，并且所有必要的环境变量都已经设置。如果你的 <code>.bat</code> 文件需要在特定的配置下运行（例如，Debug 或 Release），你可能需要在 <code>add_custom_command</code> 或 <code>add_custom_target</code> 中添加条件判断。</p>
+<h2 id="设置输出路径">设置输出路径<a class="headerlink" href="#设置输出路径" title="Permanent link">&para;</a></h2>
+<ul>
+<li>设置可执行文件输出路径</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>SET(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/../bin)
+</code></pre></div>
+<ul>
+<li>设置静态库输出路径</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/../bin)
+</code></pre></div>
+<ul>
+<li>设置动态库输出路径，放在最后</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>SET_TARGET_PROPERTIES(dllname PROPERTIES RUNTIME_OUTPUT_DIRECTORY ../bin)
+</code></pre></div>
+<ul>
+<li>上面两条语句分别设置了Debug版本和Release版本下库文件的后缀名</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>set(CMAKE_DEBUG_POSTFIX "_d")    set(CMAKE_RELEASE_POSTFIX "_r")
+</code></pre></div>
+<ul>
+<li>设置了Debug版本和Release版本下可执行文件的后缀名</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>set_target_properties(${TARGET_NAME} PROPERTIES DEBUG_POSTFIX "_d")
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>set_target_properties(${TARGET_NAME} PROPERTIES RELEASE_POSTFIX "_r")
+</code></pre></div>
+<p>设置单个目标输出路径</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>set_target_properties(${target_name}
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>        PROPERTIES
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>        ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/libs"
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>        LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/libs"
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/libs"
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>        FOLDER "lib")
+</code></pre></div>
+<h2 id="cmake">.cmake<a class="headerlink" href="#cmake" title="Permanent link">&para;</a></h2>
+<p>如果希望所有的cmake配置跟随项目源码走，也可以将FindXXX.cmake放在指定的目录，比如当前项目的<code>cmake</code>目录下，随后需要在项目的CMakeList.txt里告知FindXXX.cmake所在目录，即：<code>list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake")</code></p>
+<h1 id="命令">命令<a class="headerlink" href="#命令" title="Permanent link">&para;</a></h1>
+<h2 id="message">Message<a class="headerlink" href="#message" title="Permanent link">&para;</a></h2>
+<p>在CMake中，<code>message</code>命令用于在配置过程中向用户输出信息。这个命令可以输出不同级别的消息，包括<code>STATUS</code>、<code>WARNING</code>、<code>AUTHOR_WARNING</code>、<code>FATAL_ERROR</code>和<code>SEND_ERROR</code>。这些级别分别对应不同类型的信息和错误，可以帮助用户了解CMake配置过程中的情况。</p>
+<p>以下是<code>message</code>命令的一些基本用法：</p>
+<ol>
+<li><strong>输出一般信息</strong> (<code>STATUS</code>):
+   <code>cmake
+   message(STATUS "This is a status message.")</code>
+   这将输出一个普通的信息，通常用于提供配置过程中的进度更新或一般信息。</li>
+<li><strong>输出警告</strong> (<code>WARNING</code>):
+   <code>cmake
+   message(WARNING "This is a warning message.")</code>
+   这将输出一个警告，通常用于提示用户某些条件可能不是最佳实践，但不会停止配置过程。</li>
+<li><strong>输出作者警告</strong> (<code>AUTHOR_WARNING</code>):
+   <code>cmake
+   message(AUTHOR_WARNING "This is an author warning message.")</code>
+   作者警告是CMake 3.20引入的新级别，它类似于警告，但用于指示可能需要作者注意的问题，而不是影响最终用户的问题。</li>
+<li><strong>输出致命错误</strong> (<code>FATAL_ERROR</code>):
+   <code>cmake
+   message(FATAL_ERROR "This is a fatal error message.")</code>
+   这将输出一个致命错误消息，并停止CMake配置过程。这通常用于指示配置失败，因为某些必需的条件没有满足。</li>
+<li><strong>发送错误</strong> (<code>SEND_ERROR</code>):
+   <code>cmake
+   message(SEND_ERROR "This is a send error message.")</code>
+   <code>SEND_ERROR</code>是CMake 3.21引入的新级别，它的行为类似于<code>FATAL_ERROR</code>，但不会立即停止配置过程。相反，它会将错误发送到CMake的诊断通道，允许配置过程继续，直到遇到另一个致命错误或到达配置的末尾。</li>
+</ol>
+<p>使用<code>message</code>命令时，你可以输出任何文本信息，包括变量的值或其他CMake命令的结果。例如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">set</span><span class="p">(</span><span class="s">MY_VARIABLE</span><span class="w"> </span><span class="s2">"Hello, CMake!"</span><span class="p">)</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"My variable is: ${MY_VARIABLE}"</span><span class="p">)</span>
+</code></pre></div>
+<p>这将输出<code>MY_VARIABLE</code>变量的值。使用<code>message</code>命令可以帮助调试CMakeLists.txt文件，并提供有关配置过程的有用信息。</p>
+<h2 id="file">file<a class="headerlink" href="#file" title="Permanent link">&para;</a></h2>
+<p>在 CMake 中，如果你想递归地搜索项目中所有子文件夹中的 <code>*.h</code> 文件，你可以使用 <code>file(GLOB_RECURSE)</code> 命令。这个命令会递归地查找与给定模式匹配的所有文件。</p>
+<p>以下是一个示例，展示了如何使用 <code>file(GLOB_RECURSE)</code> 命令来查找所有的 <code>*.h</code> 文件：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c"># 递归查找所有的 *.h 文件</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nb">file</span><span class="p">(</span><span class="s">GLOB_RECURSE</span><span class="w"> </span><span class="s">HEADER_FILES</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}"</span><span class="w"> </span><span class="s2">"*.h"</span><span class="p">)</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="c"># 现在 HEADER_FILES 变量包含了所有的 *.h 文件路径</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="c"># 你可以使用这些文件路径作为 add_executable 或 add_library 的参数</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">MyApp</span><span class="w"> </span><span class="o">${</span><span class="nv">HEADER_FILES</span><span class="o">}</span><span class="w"> </span><span class="s">other_source_files.cpp</span><span class="p">)</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="c"># 或者</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="c"># add_library(MyLibrary ${HEADER_FILES} other_source_files.cpp)</span>
+</code></pre></div>
+<p>在这个示例中，<code>${CMAKE_CURRENT_SOURCE_DIR}</code> 是当前源文件目录的路径，<code>*.h</code> 是一个模式，它匹配任何带有 <code>.h</code> 后缀的文件。<code>file(GLOB_RECURSE)</code> 命令会查找当前目录及其所有子目录下所有匹配该模式的文件，并将它们存储在变量 <code>HEADER_FILES</code> 中。</p>
+<p>然后，你可以使用 <code>add_executable</code> 或 <code>add_library</code> 命令将这些头文件和其他源文件一起添加到你的项目中。请注意，虽然头文件通常不直接编译，但它们会被编译器用于处理源文件中的包含指令。因此，将头文件添加到可执行文件或库目标中是有意义的，尤其是当你想要确保它们被正确地包含在IDE的项目视图中时。</p>
+<p>如果你只想递归地查找特定目录中的 <code>*.h</code> 文件，你可以指定一个不同的路径：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nb">file</span><span class="p">(</span><span class="s">GLOB_RECURSE</span><span class="w"> </span><span class="s">HEADER_FILES</span><span class="w"> </span><span class="s2">"${CMAKE_SOURCE_DIR}/include"</span><span class="w"> </span><span class="s2">"*.h"</span><span class="p">)</span>
+</code></pre></div>
+<p>在这个例子中，<code>"${CMAKE_SOURCE_DIR}/include"</code> 是你想要开始递归搜索的目录。这将只匹配该目录及其子目录中的 <code>*.h</code> 文件。</p>
+<h2 id="目录组织---source_group">目录组织 - source_group()<a class="headerlink" href="#目录组织---source_group" title="Permanent link">&para;</a></h2>
+<p>先看看官方给出的命令说明: source_group() 用于定义生成 IDE 工程时的源码分组 (source groups). 有两种创建方式:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>source_group(&lt;name&gt; [FILES &lt;src&gt;...] [REGULAR_EXPRESSION &lt;regex&gt;])
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>source_group(TREE &lt;root&gt; [PREFIX &lt;prefix&gt;] [FILES &lt;src&gt;...])
+</code></pre></div>
+<p>用于定义工程中的源码属于哪个目录组, 主要用于 Visual Studio 中. 有以下选项:</p>
+<ul>
+<li>TREE CMake 会自动检测 \ 文件路径来确定需要创建的 source groups, 使得工程中的目录结构和实际文件在磁盘上的目录结构一致. 根据 \ 指定的根路径将 \ 中的路径截断为相对路径;</li>
+<li>PREFIX 在 \ 路径中的 Source group 和文件会被放在 \ group 中;</li>
+<li>FILES 将显式指定的所有源文件都放在 \ group 中, 如果是相对路径, 则是以当前源码路径为参考;</li>
+<li>REGULAR_EXPRESSION 可以匹配到正则表达式的源码文件会被放在 \ group 中. 如果某个源码文件可以和多个组进行匹配, 则该文件会被归到最后一个组; 如果某个源码文件没有和任一个组匹配上, 则该文件会被归到正则表达式的最后一个组.</li>
+</ul>
+<p>\ 和 \ 中可以使用两个反斜杆 ‘\’ 符号来指定子 group.</p>
+<p>目录组织问题（筛选器）</p>
+<p><a href="https://blog.csdn.net/technologyleader/article/details/125260395">https://blog.csdn.net/technologyleader/article/details/125260395</a>;</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>cmake_minimum_required(VERSION 2.8.9)
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>project(TEST)
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>set(SOURCES
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>main/main.h
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>main/main.cpp
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>)
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>set(MATHSRC
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>math/kalman.h
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>math/kalman.cpp
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>)
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>set(MATSRC
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>math/matrix/quat.h
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>math/matrix/quat.cpp
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>)
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>set(UAVSRC
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>uav/control.h
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a>uav/control.cpp
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a>)
+<a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a>source_group(main FILES ${SOURCES})
+<a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a>source_group(math FILES ${MATHSRC})
+<a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a>source_group(math\\matrix FILES ${MATSRC})
+<a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a>source_group(uav FILES ${UAVSRC})
+<a id="__codelineno-24-24" name="__codelineno-24-24" href="#__codelineno-24-24"></a>
+<a id="__codelineno-24-25" name="__codelineno-24-25" href="#__codelineno-24-25"></a>add_executable(MAIN ${SOURCES} ${MATHSRC} ${MATSRC} ${UAVSRC})
+</code></pre></div>
+<p>对工程进行分类 - set_target_properties()</p>
+<p>同类工程在一个的文件夹内，十分整洁. 可以使用 set_target_properties( )函数实现:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c"># 创建一个自定义目标，用于组织所有构建目标</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="c"># 折叠 ZERO_CHECK</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="nb">set_property</span><span class="p">(</span><span class="s">GLOBAL</span><span class="w"> </span><span class="s">PROPERTY</span><span class="w"> </span><span class="s">USE_FOLDERS</span><span class="w"> </span><span class="s">ON</span><span class="p">)</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="nb">set</span><span class="p">(</span><span class="s">PREDEFINED_TARGETS_FOLDER</span><span class="w"> </span><span class="s2">"CustomTargets"</span><span class="p">)</span><span class="w"> </span><span class="c"># 折叠到默认目录</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c"># set_property(GLOBAL PROPERTY PREDEFINED_TARGETS_FOLDER "_CMakePredefinedTargets") # 折叠到指定目录</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="c"># 折叠all_build和ZERO_CHECK 到默认或指定筛选器中</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="c">##################################################################################</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="c"># 1. 打开允许创建文件夹的开关</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="nb">set_property</span><span class="p">(</span><span class="s">GLOBAL</span><span class="w"> </span><span class="s">PROPERTY</span><span class="w"> </span><span class="s">USE_FOLDERS</span><span class="w"> </span><span class="s">ON</span><span class="p">)</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="c"># 2. 把工程加到文件夹中 !!!!!!</span>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">hk_camera_test</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">FOLDER</span><span class="w"> </span><span class="s2">"CMakeTargets"</span><span class="p">)</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="c"># 3. 给 cmake 自动创建的工程重新命名, 默认名为 "CMakePredefinedTargets"</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="nb">set_property</span><span class="p">(</span><span class="s">GLOBAL</span><span class="w"> </span><span class="s">PROPERTY</span><span class="w"> </span><span class="s">PREDEFINED_TARGETS_FOLDER</span><span class="w"> </span><span class="s2">"CMakeTargets"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="install">install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<p>install用于指定在安装时运行的规则。它可以用来安装很多内容，可以包括目标二进制、动态库、静态库以及文件、目录、脚本等：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>install(TARGETS &lt;target&gt;... [...])
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>install({FILES | PROGRAMS} &lt;file&gt;... [...])
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>install(DIRECTORY &lt;dir&gt;... [...])
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>install(SCRIPT &lt;file&gt; [...])
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>install(CODE &lt;code&gt; [...])
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>install(EXPORT &lt;export-name&gt; [...])
+</code></pre></div>
+<p>一般复制或文件夹,//将生成的文件夹下内容全部拷贝到，指定目标目录；</p>
+<p>install(DIRECTORY ${PROJECT_BINARY_DIR}/bin DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
+拷贝文件到指定目录：</p>
+<p>install(FILES ${PROJECT_BINARY_DIR}/bin/Release/NTBone.dll DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
+拷贝程序到指定目录：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>#-- Installing: /home/spring/GitHub/Linux_Code_Test/
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>#Samples_CMake/messy_usage/install/build.sh
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>install(PROGRAMS build.sh DESTINATION ${CMAKE_CURRENT_SOURCE_DIR}/install)
+</code></pre></div>
+<p>指定运行时加载的路径</p>
+<p>SET(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)</p>
+<p>SET(CMAKE_INSTALL_RPATH "\${ORIGIN}/lib") #指定运行时动态库的加载路径,ORIGIN指运行文件所在目录；</p>
+<p>为生成的target配置安装目录 <code>CMAKE_INSTALL_PREFIX</code></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>SET(CMAKE_INSTALL_PREFIX &lt;你要安装的路径&gt;)
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>install(TARGETS MyLib
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>        EXPORT MyLibTargets
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>        LIBRARY DESTINATION lib  # 动态库安装路径
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>        ARCHIVE DESTINATION lib  # 静态库安装路径
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>        RUNTIME DESTINATION bin  # 可执行文件安装路径
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>        PUBLIC_HEADER DESTINATION include  # 头文件安装路径
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>        )
+</code></pre></div>
+<p>LIBRARY, ARCHIVE, RUNTIME, PUBLIC_HEADER是可选的，可以根据需要进行选择。 DESTINATION后面的路径可以自行制定，根目录默认为CMAKE_INSTALL_PREFIX,可以试用set方法进行指定，如果使用默认值的话，Unix系统的默认值为 /usr/local, Windows的默认值为 c:/Program Files/${PROJECT_NAME}。比如字linux系统下若LIBRARY的安装路径指定为lib,即为/usr/local/lib。所以要安装mymath mymathapp我们可以这样写。</p>
+<h2 id="拷贝">拷贝<a class="headerlink" href="#拷贝" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>#设置变量
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>set(OPENCV_DLL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/deps/OpenCV/bin)
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a># 设置输出目录
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>set(OUTPUT_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../CMakeProjectTestDebug/")
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>set(EXECUTABLE_OUTPUT_PATH "${OUTPUT_PATH}/bin/")
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>set(LIBRARY_OUTPUT_PATH "${OUTPUT_PATH}/lib/")
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a># 拷贝文件到exe所在的目录
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a># 1 拷贝文件夹里的文件
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a>file(COPY ${OPENCV_DLL_DIR}/ DESTINATION ${EXECUTABLE_OUTPUT_PATH})
+<a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a># 2 拷贝bin文件
+<a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a>file(COPY ${OPENCV_DLL_DIR} DESTINATION ${EXECUTABLE_OUTPUT_PATH})
+</code></pre></div>
+<p>如：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>file(COPY /opt/fs/lib/libfs.so DESTINATION lib libfs.so)
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>注意：copy 是 配置 cmake 时就会执行；可用于拷贝代码到一个目录，不适合拷贝生成文件
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>将所有符号链接和libfoo.so.1.2.3本身安装到lib中
+</code></pre></div>
+<p>也可以使用安装代替拷贝;</p>
+<h2 id="findpackage">FindPackage<a class="headerlink" href="#findpackage" title="Permanent link">&para;</a></h2>
+<h1 id="示例">示例<a class="headerlink" href="#示例" title="Permanent link">&para;</a></h1>
+<h2 id="示例1">示例1<a class="headerlink" href="#示例1" title="Permanent link">&para;</a></h2>
+<blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="nb">PROJECT</span><span class="p">(</span><span class="w"> </span><span class="s">name</span><span class="w"> </span><span class="p">)</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="nb">ADD_EXECUTABLE</span><span class="p">(</span><span class="s">main</span><span class="w"> </span><span class="s">main.cpp</span><span class="w"> </span><span class="s">context.cpp</span><span class="w"> </span><span class="s">patten.cpp</span><span class="w"> </span><span class="s">patten.hpp</span><span class="w"> </span><span class="p">)</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="nb">target_link_libraries</span><span class="p">(</span>
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="s">DealWithMould</span>
+<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="o">${</span><span class="nv">VTK_LIBRARIES</span><span class="o">}</span>
+<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="p">)</span>
+<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>
+<a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">myProject</span><span class="w"> </span><span class="s">hello</span><span class="p">)</span>
+</code></pre></div>
+</blockquote>
+<h1 id="参考资料">参考资料<a class="headerlink" href="#参考资料" title="Permanent link">&para;</a></h1>
+<ul>
+<li><a href="https://cmake.org/cmake/help/book/mastering-cmake/index.html">Mastering CMake — Mastering CMake</a>；</li>
+<li>《CMake构建实战：项目开发卷》作者：许宏旭；</li>
+<li>《Modern CMake for C++》</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../../notes/navigation/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 导航搜索">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                导航搜索
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../variables/" class="md-footer__link md-footer__link--next" aria-label="下一页: 变量与调试配置">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                变量与调试配置
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2024 - 2026 yumoz
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/yumoz" target="_blank" rel="noopener" title="yumoz on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.select", "content.action.edit", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

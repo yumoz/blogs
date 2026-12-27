@@ -1,0 +1,23 @@
+/* 中文字体栈：不依赖 Google Fonts，优先使用系统中文字体 */
+:root {
+  --md-text-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --md-code-font: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, "Courier New", monospace;
+}
+
+/* 笔记里的截图多为宽图，限制最大高度避免一屏被一张图占满 */
+.md-typeset img {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-typeset p > img {
+  max-height: 480px;
+  width: auto;
+  border-radius: 4px;
+}
+
+/* 首页导航卡片里的图标颜色跟随主题主色 */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 8px;
+}
