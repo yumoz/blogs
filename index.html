@@ -382,23 +382,39 @@
   
     
     
-    
-    
       
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="notes/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -412,8 +428,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
@@ -427,13 +449,15 @@
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="notes/l03-signals-and-threads/" class="md-nav__link">
+      <a href="notes/01-signal-thread/" class="md-nav__link">
         
   
   
@@ -461,7 +485,7 @@
   
   
     <li class="md-nav__item">
-      <a href="notes/linux-desktop-launcher/" class="md-nav__link">
+      <a href="notes/02-linux-desktop/" class="md-nav__link">
         
   
   
@@ -489,7 +513,7 @@
   
   
     <li class="md-nav__item">
-      <a href="notes/vs-devtools/" class="md-nav__link">
+      <a href="notes/03-vs-devtools/" class="md-nav__link">
         
   
   
@@ -517,14 +541,14 @@
   
   
     <li class="md-nav__item">
-      <a href="notes/vscode-c-env/" class="md-nav__link">
+      <a href="notes/04-vscode-env/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    VS Code C 语言环境配置
+    VS Code C/C++ 环境配置
   
 
     
@@ -545,35 +569,7 @@
   
   
     <li class="md-nav__item">
-      <a href="notes/vscode-env/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    VS Code 环境配置
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="notes/markdown-format/" class="md-nav__link">
+      <a href="notes/05-markdown/" class="md-nav__link">
         
   
   
@@ -601,7 +597,7 @@
   
   
     <li class="md-nav__item">
-      <a href="notes/endianness-test/" class="md-nav__link">
+      <a href="notes/06-endianness/" class="md-nav__link">
         
   
   
@@ -629,7 +625,7 @@
   
   
     <li class="md-nav__item">
-      <a href="notes/csapp-01-hello/" class="md-nav__link">
+      <a href="notes/07-csapp-hello/" class="md-nav__link">
         
   
   
@@ -637,34 +633,6 @@
     
   
     深入理解计算机系统 01：理解 hello
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="notes/navigation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    导航搜索
   
 
     
@@ -693,22 +661,23 @@
   
     
     
-    
-    
       
         
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -744,14 +713,14 @@
   
   
     <li class="md-nav__item">
-      <a href="cmake/macros/" class="md-nav__link">
+      <a href="cmake/01-macros/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    宏与库依赖
+    CMake 宏与库依赖
   
 
     
@@ -772,14 +741,14 @@
   
   
     <li class="md-nav__item">
-      <a href="cmake/variables/" class="md-nav__link">
+      <a href="cmake/02-variables/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    变量与调试配置
+    CMake 变量与调试配置
   
 
     
@@ -923,21 +892,21 @@
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 4v6l-2-2-2 2V4H9v16h10V4zM3 7V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v16c0 1.05-.95 2-2 2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7zm2-2v2h2V5zm0 14h2v-2H5zm0-6h2v-2H5z"/></svg></span> <strong>软件开发笔记</strong></p>
 <hr />
 <p>Linux 系统编程、C 语言环境配置、大小端、Markdown 与 Mermaid 速查等日常笔记。</p>
-<p><a href="notes/navigation/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> 浏览全部笔记</a></p>
+<p><a href="notes/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> 浏览全部笔记</a></p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m22.61 19-9.08-9.09c.93-2.34.47-5.1-1.44-7C9.79.61 6.21.4 3.66 2.26L7.5 6.11 6.08 7.5 2.25 3.69C.39 6.23.6 9.82 2.9 12.11c1.86 1.86 4.57 2.35 6.89 1.48l9.11 9.11c.39.39 1.02.39 1.41 0l2.3-2.3c.39-.4.39-1.01 0-1.4m-3 1.59-9.46-9.46c-.61.45-1.29.72-2 .82-1.36.2-2.79-.21-3.83-1.25C3.37 9.76 2.93 8.5 3 7.26l3.09 3.09 4.24-4.24L7.24 3c1.26-.05 2.49.39 3.44 1.33a4.47 4.47 0 0 1 1.24 3.96 4.35 4.35 0 0 1-.88 1.96l9.46 9.45z"/></svg></span> <strong>CMake</strong></p>
 <hr />
 <p>CMake 宏、变量、库依赖与调试配置的实战记录。</p>
-<p><a href="cmake/macros/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> CMake 宏与库依赖</a></p>
+<p><a href="cmake/01-macros/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> CMake 宏与库依赖</a></p>
 </li>
 </ul>
 </div>
 <h2 id="最近整理">最近整理<a class="headerlink" href="#最近整理" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="notes/l03-signals-and-threads/">L03 信号与线程</a>：进程组、会话、守护进程与 Linux 轻量级进程</li>
-<li><a href="notes/linux-desktop-launcher/">Linux 软件发布到桌面</a>：用 <code>.desktop</code> 文件给脚本做一个桌面图标</li>
-<li><a href="notes/csapp-01-hello/">深入理解计算机系统 01：理解 hello</a>：文件描述符、共享文件与重定向</li>
+<li><a href="notes/01-signal-thread/">L03 信号与线程</a>：进程组、会话、守护进程与 Linux 轻量级进程</li>
+<li><a href="notes/02-linux-desktop/">Linux 软件发布到桌面</a>：用 <code>.desktop</code> 文件给脚本做一个桌面图标</li>
+<li><a href="notes/07-csapp-hello/">深入理解计算机系统 01：理解 hello</a>：文件描述符、共享文件与重定向</li>
 </ul>
 
 
@@ -1038,7 +1007,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.select", "content.action.edit", "content.action.view"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.select", "content.action.edit", "content.action.view"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
