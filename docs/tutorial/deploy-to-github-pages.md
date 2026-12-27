@@ -63,7 +63,7 @@ mkdocs gh-deploy
 - **主题升级**：换成 Material for MkDocs，支持浅色 / 深色自动切换、代码高亮与一键复制、导航树完整列出全部文章；
 - **中文搜索**：启用 Material 内置搜索并引入 `jieba` 分词，界面语言改为简体中文；
 - **路径英文化**：文档与图片统一为英文 slug，旧的中文地址由 `mkdocs-redirects` 生成跳转页，老链接不失效；
-- **自动部署**：推送到 `main` 后由 GitHub Actions 执行 `mkdocs gh-deploy --force`，不再手工发布。
+- **自动部署**：推送到 `main` 后由 GitHub Actions（`.github/workflows/deploy.yml`）执行 `mkdocs gh-deploy --force`，不再手工发布；也可以到仓库 Actions 页手动 Run workflow。
 
 升级后的本地流程：
 
