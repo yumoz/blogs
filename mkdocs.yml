@@ -60,8 +60,8 @@ nav:
       - 06 大小端测试: notes/06-endianness.md
       - 07 深入理解计算机系统 01：理解 hello: notes/07-csapp-hello.md
   - CMake:
-      - CMake 宏与库依赖: cmake/01-macros.md
-      - CMake 变量与调试配置: cmake/02-variables.md
+      - 01 CMake 宏与库依赖: cmake/01-macros.md
+      - 02 CMake 变量与调试配置: cmake/02-variables.md
   - 关于: about.md
 
 plugins:

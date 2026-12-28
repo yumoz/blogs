@@ -18,8 +18,8 @@ title: 软件开发笔记
 
 ## CMake
 
-- [CMake 宏与库依赖](../cmake/01-macros.md)
-- [CMake 变量与调试配置](../cmake/02-variables.md)
+- [01 CMake 宏与库依赖](../cmake/01-macros.md)
+- [02 CMake 变量与调试配置](../cmake/02-variables.md)
 
 ## 外部资源
 

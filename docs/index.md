@@ -32,7 +32,7 @@ title: 首页
 
     CMake 宏、变量、库依赖与调试配置的实战记录。
 
-    [:octicons-arrow-right-24: CMake 宏与库依赖](cmake/01-macros.md)
+    [:octicons-arrow-right-24: 01 CMake 宏与库依赖](cmake/01-macros.md)
 
 </div>
 
