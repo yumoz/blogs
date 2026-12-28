@@ -5,6 +5,22 @@
 - 线上地址：<https://yumoz.github.io/blogs/>
 - 源码仓库：<https://github.com/yumoz/blogs>（`main` 分支）
 
+## 技术栈
+
+| 层次 | 选型 | 说明 |
+|---|---|---|
+| 静态站点生成器 | MkDocs 1.6.1 | Markdown 渲染为静态 HTML |
+| 主题 | Material for MkDocs 9.8.3 | 中文界面、深浅色模式、折叠导航、代码高亮与一键复制 |
+| 搜索 | jieba 0.42.1 | 中英文分词全文检索 |
+| Markdown 扩展 | pymdown-extensions（随 Material） | `pymdownx.superfences`、代码高亮、表格、admonition、emoji、TOC 锚点等 |
+| 图表 | Mermaid（本地自托管） | `docs/assets/javascripts/mermaid.min.js`，不依赖 CDN |
+| 样式 | `extra.css` | 自定义样式与系统字体栈（禁用 Google Fonts） |
+| 依赖与环境 | `requirements.txt` + `.venv` | 锁定版本，Python 3.12 构建 |
+| 发布脚本 | `scripts/publish.sh` | `nav` 登记预检、严格构建、提交与推送 |
+| 构建与部署 | GitHub Actions + `mkdocs gh-deploy --force` | push `main` 自动发布到 `gh-pages` 分支 |
+
+> `requirements.txt` 中的 `mkdocs-redirects==1.2.3` 为保留依赖，当前 `mkdocs.yml` 未启用重定向映射。
+
 ## 特性
 
 - 简体中文界面，浅色 / 深色模式跟随系统并自动切换
