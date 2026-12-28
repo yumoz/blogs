@@ -69,32 +69,6 @@ plugins:
       lang:
         - zh
         - en
-  # 历史地址跳转到编号后的新地址：旧中文地址 + 上一版英文地址
-  - redirects:
-      redirect_maps:
-        "01_如何部署博客.md": "tutorial/deploy-to-github-pages.md"
-        "软件开发笔记/L03-信号与线程.md": "notes/01-signal-thread.md"
-        "软件开发笔记/Linux软件发布到桌面.md": "notes/02-linux-desktop.md"
-        "软件开发笔记/VS开发工具使用笔记.md": "notes/03-vs-devtools.md"
-        "软件开发笔记/VsCodeC语言环境配置.md": "notes/04-vscode-env.md"
-        "软件开发笔记/VsCode环境配置.md": "notes/04-vscode-env.md"
-        "软件开发笔记/markdown格式笔记.md": "notes/05-markdown.md"
-        "软件开发笔记/readme.md": "notes/index.md"
-        "软件开发笔记/大小端测试.md": "notes/06-endianness.md"
-        "软件开发笔记/深入理解计算机系统01.md": "notes/07-csapp-hello.md"
-        "CMake/Readme.md": "cmake/01-macros.md"
-        "CMake/提升.md": "cmake/02-variables.md"
-        "notes/l03-signals-and-threads.md": "notes/01-signal-thread.md"
-        "notes/linux-desktop-launcher.md": "notes/02-linux-desktop.md"
-        "notes/vs-devtools.md": "notes/03-vs-devtools.md"
-        "notes/vscode-c-env.md": "notes/04-vscode-env.md"
-        "notes/vscode-env.md": "notes/04-vscode-env.md"
-        "notes/markdown-format.md": "notes/05-markdown.md"
-        "notes/navigation.md": "notes/index.md"
-        "notes/endianness-test.md": "notes/06-endianness.md"
-        "notes/csapp-01-hello.md": "notes/07-csapp-hello.md"
-        "cmake/macros.md": "cmake/01-macros.md"
-        "cmake/variables.md": "cmake/02-variables.md"
 
 markdown_extensions:
   - admonition
