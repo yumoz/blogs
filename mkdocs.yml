@@ -49,7 +49,7 @@ theme:
 
 nav:
   - 首页: index.md
-  - 教程: tutorial/deploy-to-github-pages.md
+  - 教程: tutorial/01-deploy-to-github-pages.md
   - 软件开发笔记:
       - notes/index.md
       - L03 信号与线程: notes/01-signal-thread.md

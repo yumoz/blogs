@@ -16,7 +16,7 @@ title: 首页
 
     把这个博客发布到 GitHub Pages 的完整流程：MkDocs 安装、配置与部署。
 
-    [:octicons-arrow-right-24: 如何部署博客到 GitHub Pages](tutorial/deploy-to-github-pages.md)
+    [:octicons-arrow-right-24: 如何部署博客到 GitHub Pages](tutorial/01-deploy-to-github-pages.md)
 
 -   :material-notebook-outline:{ .lg .middle } __软件开发笔记__
 
