@@ -38,6 +38,6 @@ title: 首页
 
 ## 最近整理
 
-- [L03 信号与线程](notes/01-signal-thread.md)：进程组、会话、守护进程与 Linux 轻量级进程
-- [Linux 软件发布到桌面](notes/02-linux-desktop.md)：用 `.desktop` 文件给脚本做一个桌面图标
-- [深入理解计算机系统 01：理解 hello](notes/07-csapp-hello.md)：文件描述符、共享文件与重定向
+- [01 L03 信号与线程](notes/01-signal-thread.md)：进程组、会话、守护进程与 Linux 轻量级进程
+- [02 Linux 软件发布到桌面](notes/02-linux-desktop.md)：用 `.desktop` 文件给脚本做一个桌面图标
+- [07 深入理解计算机系统 01：理解 hello](notes/07-csapp-hello.md)：文件描述符、共享文件与重定向

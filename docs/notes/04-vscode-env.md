@@ -1,8 +1,8 @@
 ---
-title: VS Code C/C++ 环境配置
+title: 04 VS Code C/C++ 环境配置
 ---
 
-# VS Code C/C++ 环境配置
+# 04 VS Code C/C++ 环境配置
 
 参考教程：<https://blog.csdn.net/ren648154292/article/details/111151724>
 

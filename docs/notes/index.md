@@ -8,13 +8,13 @@ title: 软件开发笔记
 
 ## 笔记列表
 
-1. [L03 信号与线程](01-signal-thread.md)：进程组与会话、守护进程、Linux 轻量级进程与 pthread
-2. [Linux 软件发布到桌面](02-linux-desktop.md)：用 `.desktop` 文件给脚本做一个桌面图标
-3. [VS 开发工具使用笔记](03-vs-devtools.md)：Code Alignment 插件与快捷键
-4. [VS Code C/C++ 环境配置](04-vscode-env.md)：MinGW 工具链与 VS Code 的三个配置文件
-5. [Markdown 格式笔记](05-markdown.md)：字体颜色、Mermaid 图形、列表与缩写等写法
-6. [大小端测试](06-endianness.md)：判断机器字节序的 C 代码
-7. [深入理解计算机系统 01：理解 hello](07-csapp-hello.md)：文件、共享文件与重定向
+1. [01 L03 信号与线程](01-signal-thread.md)：进程组与会话、守护进程、Linux 轻量级进程与 pthread
+2. [02 Linux 软件发布到桌面](02-linux-desktop.md)：用 `.desktop` 文件给脚本做一个桌面图标
+3. [03 VS 开发工具使用笔记](03-vs-devtools.md)：Code Alignment 插件与快捷键
+4. [04 VS Code C/C++ 环境配置](04-vscode-env.md)：MinGW 工具链与 VS Code 的三个配置文件
+5. [05 Markdown 格式笔记](05-markdown.md)：字体颜色、Mermaid 图形、列表与缩写等写法
+6. [06 大小端测试](06-endianness.md)：判断机器字节序的 C 代码
+7. [07 深入理解计算机系统 01：理解 hello](07-csapp-hello.md)：文件、共享文件与重定向
 
 ## CMake
 

@@ -52,13 +52,13 @@ nav:
   - 教程: tutorial/01-deploy-to-github-pages.md
   - 软件开发笔记:
       - notes/index.md
-      - L03 信号与线程: notes/01-signal-thread.md
-      - Linux 软件发布到桌面: notes/02-linux-desktop.md
-      - VS 开发工具使用笔记: notes/03-vs-devtools.md
-      - VS Code C/C++ 环境配置: notes/04-vscode-env.md
-      - Markdown 格式笔记: notes/05-markdown.md
-      - 大小端测试: notes/06-endianness.md
-      - 深入理解计算机系统 01：理解 hello: notes/07-csapp-hello.md
+      - 01 L03 信号与线程: notes/01-signal-thread.md
+      - 02 Linux 软件发布到桌面: notes/02-linux-desktop.md
+      - 03 VS 开发工具使用笔记: notes/03-vs-devtools.md
+      - 04 VS Code C/C++ 环境配置: notes/04-vscode-env.md
+      - 05 Markdown 格式笔记: notes/05-markdown.md
+      - 06 大小端测试: notes/06-endianness.md
+      - 07 深入理解计算机系统 01：理解 hello: notes/07-csapp-hello.md
   - CMake:
       - CMake 宏与库依赖: cmake/01-macros.md
       - CMake 变量与调试配置: cmake/02-variables.md

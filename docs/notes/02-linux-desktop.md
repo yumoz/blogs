@@ -1,8 +1,8 @@
 ---
-title: Linux 软件发布到桌面
+title: 02 Linux 软件发布到桌面
 ---
 
-# Linux 软件发布到桌面
+# 02 Linux 软件发布到桌面
 
 如何在 Linux 创建桌面图标程序。参考链接：[CSDN 教程](https://blog.csdn.net/qq_41539778/article/details/132186199)
 
